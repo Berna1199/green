@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aviator</title>
+  <style>
+    body {
+      background-color: #000; /* Preto mais intenso */
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      margin: 0;
+    }
+    .spinner {
+      border: 4px solid rgba(255, 255, 255, 0.2);
+      border-top: 4px solid lime;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: lime; /* verde liso */
+      margin-bottom: 10px;
+      min-height: 40px;
+    }
+    p {
+      font-size: 1.2rem;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <h1 id="typing"></h1>
+    <div class="spinner"></div>
+    <p>Conectando você à próxima página...</p>
+  </div>
+
+  <script>
+    // Efeito de digitação
+    const text = "Aguarde...";
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("typing").textContent += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+    typeWriter();
+
+    // Redirecionamento após 1 segundo
+    setTimeout(function() {
+      window.location.href = "https://berry-liga.netlify.app/";
+    }, 1000);
+  </script>
+</body>
+</html>
